@@ -147,7 +147,7 @@ export function HomeMain() {
         </section>
 
         {/* DESIGN THINKING */}
-        <section id="thinking" className="border-b border-foreground">
+        <section id="thinking" tabIndex={-1} className="border-b border-foreground focus:outline-none">
           <div className="flex items-center justify-start px-[var(--section-px)] pb-[var(--section-block-pb)] pt-16">
             <h2 className={`${TEXT_SECTION_TITLE} text-left`}>
               {zh ? "设计随笔" : "DESIGN THINKING"}
@@ -172,7 +172,7 @@ export function HomeMain() {
         </section>
 
         {/* ABOUT ME */}
-        <section id="about" className="border-b border-foreground">
+        <section id="about" tabIndex={-1} className="border-b border-foreground focus:outline-none">
           <div className="flex items-center justify-start px-[var(--section-px)] pb-[var(--section-block-pb)] pt-[var(--section-title-pt)]">
             <h2 className={`${TEXT_SECTION_TITLE} text-left`}>
               {zh ? "关于我" : "ABOUT ME"}

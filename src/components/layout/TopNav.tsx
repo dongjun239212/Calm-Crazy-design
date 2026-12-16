@@ -3,7 +3,7 @@
 import { useChinese } from "@/lib/preferences";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { NAV_LINKS } from "@/lib/navLinks";
+import { followHomeAnchor, NAV_LINKS } from "@/lib/navLinks";
 import { Icon } from "./Icons";
 import { DjunLogo } from "./DjunLogo";
 import { Preferences } from "./Preferences";
@@ -25,24 +25,22 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
     let offsets: number[] = [];
     let height = 0;
     let end = 0;
-    let previous = -1;
+    const hero = document.querySelector("[data-home-hero]");
+    let heroBottom = 0;
     let active: string | null | undefined;
 
     const update = () => {
       const y = window.scrollY;
-      // Fade across the last two header heights before the Projects anchor.
-      const t = Math.max(0, Math.min(1, 1 - (offsets[0] - y - height) / (2 * height)));
-      if (t !== previous) {
-        const opacity = t * t * (3 - 2 * t);
-        bar.style.setProperty("--surface-opacity", opacity.toFixed(4));
-        bar.toggleAttribute("data-on-surface", opacity >= 0.4);
-        previous = t;
-      }
+      // Switch the entire bar when its bottom reaches the end of the hero.
+      const remaining = heroBottom - y - height;
+      const onSurface = remaining <= 0.5; // Allow for subpixel anchor rounding.
+      bar.toggleAttribute("data-on-surface", onSurface);
+      hero?.toggleAttribute("data-ending", remaining <= 60);
 
       const line = y + height + Math.min(window.innerHeight * 0.22, 180);
       let current = null;
       for (const [index, link] of NAV_LINKS.entries()) {
-        if (y >= end || (offsets[index] <= line && (index > 0 || t >= 0.75))) current = link.id;
+        if (y >= end || (onSurface && offsets[index] <= line)) current = link.id;
       }
       if (active !== current) {
         active = current;
@@ -53,6 +51,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
     // Keep layout reads out of the scroll handler, including on language changes.
     const measure = () => {
       height = bar.offsetHeight;
+      heroBottom = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 0;
       end = document.documentElement.scrollHeight - window.innerHeight - 2;
       offsets = sections.map(el => el ? el.getBoundingClientRect().top + window.scrollY : Infinity);
       update();
@@ -61,6 +60,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
     const observer = new ResizeObserver(measure);
     observer.observe(document.body);
     observer.observe(bar);
+    if (hero) observer.observe(hero);
     for (const el of sections) if (el) observer.observe(el);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", measure);
@@ -68,7 +68,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
       observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", measure);
-      bar.style.removeProperty("--surface-opacity");
+      hero?.removeAttribute("data-ending");
       bar.removeAttribute("data-on-surface");
     };
   }, [isDetail]);
@@ -93,6 +93,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
       href={`/#${id}`}
       aria-current={current === id ? "location" : undefined}
       className={styles.link}
+      onClick={followHomeAnchor}
       onNavigate={() => drawer.current?.close()}
     >
       <Icon name={icon} className={styles.icon} size={18} aria-hidden />

@@ -66,9 +66,9 @@
 .quote {
   max-width: 23em;
   margin: clamp(18px, 3.4cqh, 58px) auto 0;
-  font-size: clamp(17px, min(5.1cqw, 3.8cqh), 54px);
+  font-size: clamp(1rem, min(4.35cqw, 2.9cqh), 2.25rem);
   font-weight: 350;
-  line-height: 1.28;
+  line-height: 1.45;
   text-wrap: balance;
   text-shadow: 0 1px 8px #010104;
 }
@@ -103,6 +103,16 @@
   cursor: pointer;
 }
 
+/* Keep the playback control out of the fixed navigation as the hero leaves. */
+.cover[data-ending] .motion {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion { transition: opacity 120ms ease-out, visibility 120ms; }
+}
+
 .motion:hover { color: #ffdfbf; border-color: currentColor; }
 .motion svg { margin: auto; }
 .motion[data-paused="true"] path:first-child,
@@ -126,7 +136,7 @@
 
 @container (height < 480px) {
   .brand { width: min(42cqh, 62cqw); }
-  .quote { margin-top: 12px; font-size: clamp(16px, 4.2cqh, 20px); }
+  .quote { margin-top: 12px; }
   .projects { margin-top: 16px; }
   .motion { bottom: 8px; }
 }

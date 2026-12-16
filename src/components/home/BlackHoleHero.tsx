@@ -1,5 +1,6 @@
 "use client";
 
+import { followHomeAnchor } from "@/lib/navLinks";
 import { useChinese } from "@/lib/preferences";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -24,7 +25,7 @@ export function BlackHoleHero() {
   }, []);
 
   return (
-    <section ref={cover} className={styles.cover} aria-label="DJUN">
+    <section ref={cover} data-home-hero className={styles.cover} aria-label="DJUN">
       <canvas ref={sky} className={styles.sky} aria-hidden />
       <div ref={intro} className={styles.intro}>
         <h1 className={styles.brand}>
@@ -36,21 +37,7 @@ export function BlackHoleHero() {
           />
         </h1>
         <HeroQuote text={zh ? "弱小和无知不是生存的障碍，傲慢才是。" : quote} className={styles.quote} />
-        <a
-          href="#projects"
-          className={styles.projects}
-          onClick={(event) => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-            const projects = document.getElementById("projects");
-            if (!projects) return;
-            event.preventDefault();
-            if (location.hash !== "#projects") history.pushState(null, "", "#projects");
-            projects.focus({ preventScroll: true });
-            projects.scrollIntoView({
-              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-            });
-          }}
-        >
+        <a href="#projects" className={styles.projects} onClick={(event) => followHomeAnchor(event, "smooth")}>
           {zh ? "查看我的作品" : "View my projects"}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
             <path d="M3 12h17M13 5l7 7-7 7" />

@@ -328,6 +328,15 @@ export function mountBlackHole(cover, canvas, intro, logo, motion, base, onPause
     paintLogo(time,driftX,driftY);
   }
 
+  // Anchor jumps can reveal the hero before the offscreen animation resumes.
+  // Track the scroll position independently of the throttled drawing loop.
+  let coverTop = 0;
+  function syncParallax() {
+    if (!height) return;
+    const offset = reduced.matches ? 0 : min(height, max(0, window.scrollY - coverTop)) * .07;
+    canvas.style.translate = offset ? '0 ' + offset + 'px' : '';
+  }
+
   function resize() {
     width=canvas.clientWidth;
     height=canvas.clientHeight;
@@ -345,7 +354,10 @@ export function mountBlackHole(cover, canvas, intro, logo, motion, base, onPause
     // On portrait screens bring more of the circle into view. The top
     // corners of the logo must fit inside the ring at every aspect ratio.
     const bounds=intro.getBoundingClientRect();
-    const top=bounds.top-cover.getBoundingClientRect().top;
+    const coverY=cover.getBoundingClientRect().top;
+    coverTop=coverY+window.scrollY;
+    syncParallax();
+    const top=bounds.top-coverY;
     const wide=min(1,max(0,(width/height-.44)/1.02));
     horizon=height*(.50+.235*wide);
     radius=max(height*(.308+.292*wide),
@@ -364,8 +376,6 @@ export function mountBlackHole(cover, canvas, intro, logo, motion, base, onPause
     const delta=min((now-last)/1000,.1);
     last=now;
     time+=delta;
-    const exit = min(1,max(0,-cover.getBoundingClientRect().top / height));
-    canvas.style.translate = '0 ' + (exit * 7) + '%';
     const ease=1-Math.exp(-delta*2.6);
     driftX+=(targetX-driftX)*ease;
     driftY+=(targetY-driftY)*ease;
@@ -385,6 +395,8 @@ export function mountBlackHole(cover, canvas, intro, logo, motion, base, onPause
   for (const image of [space, disk, band, gas]) {
     if (!image.complete) image.addEventListener('load', draw, {once:true, signal});
   }
+  window.addEventListener('scroll', syncParallax, {passive:true, signal});
+  reduced.addEventListener('change', syncParallax, {signal});
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
   observer.observe(intro);

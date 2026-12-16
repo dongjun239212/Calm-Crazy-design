@@ -1,3 +1,4 @@
+import { followHomeAnchor } from "@/lib/navLinks";
 import { useChinese } from "@/lib/preferences";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +8,7 @@ export function DjunLogo() {
   return (
     <Link
       href="/#top"
+      onClick={followHomeAnchor}
       aria-label={zh ? "DJUN 首页" : "DJUN home"}
       className="flex min-h-11 w-fit items-center transition-opacity hover:opacity-75"
     >

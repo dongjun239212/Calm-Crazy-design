@@ -49,6 +49,12 @@ body {
   font-family: var(--font-tiktok-sans), Arial, Helvetica, sans-serif;
 }
 
+/* Match the hero during elastic overscroll. The page shell keeps its theme. */
+html:has(header[data-home="true"]:not([data-on-surface])),
+body:has(header[data-home="true"]:not([data-on-surface])) {
+  background-color: #000;
+}
+
 .material-symbols-outlined {
   font-family: "Material Symbols Outlined";
   font-weight: normal;
