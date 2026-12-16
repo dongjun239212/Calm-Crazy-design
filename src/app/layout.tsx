@@ -18,7 +18,7 @@ const playfairDisplay = Playfair_Display({
   display: "swap",
 });
 
-const SITE_NAME = "CALM & CRAZY | Jun Dong";
+const SITE_NAME = "DJUN | Jun Dong";
 const SITE_DESC = "UX designer focusing on e-commerce experience and conversion.";
 
 function getSiteUrl(): string {
@@ -65,6 +65,13 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            const root = document.documentElement;
+            root.lang = localStorage.getItem("djun.language") === "zh-CN" ? "zh-CN" : "en";
+            root.dataset.theme = localStorage.getItem("djun.theme") === "dark" ? "dark" : "light";
+          } catch {}
+        ` }} />
         <Script
           id="strip-cursor-hydration-attrs"
           strategy="beforeInteractive"

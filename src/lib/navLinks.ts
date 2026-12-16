@@ -1,7 +1,5 @@
-export const SECTION_IDS = ["projects", "thinking", "about"] as const;
-
 export const NAV_LINKS = [
-  { href: "#projects", label: "Projects", icon: "apps" as const },
-  { href: "#thinking", label: "Thinking", icon: "psychology" as const },
-  { href: "#about", label: "About me", icon: "person" as const },
-];
+  { id: "projects", label: "Projects", labelZh: "作品", icon: "apps" },
+  { id: "thinking", label: "Thinking", labelZh: "随笔", icon: "psychology" },
+  { id: "about", label: "About me", labelZh: "关于我", icon: "person" },
+] as const;

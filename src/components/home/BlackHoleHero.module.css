@@ -1,0 +1,144 @@
+.cover {
+  position: relative;
+  isolation: isolate;
+  /* Use the full viewport at the 1440px crop breakpoint. */
+  --reference-height: calc(1440px * 9 / 16);
+  container-type: size;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: clamp(360px, 100svh, var(--reference-height));
+  color: #fafafa;
+  background: radial-gradient(ellipse at 50% 92%, #283349, #05060b 72%);
+}
+
+.sky, .brand canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Keep a 16:9 drawing surface centered during the crop. On tablets,
+   cap the overscan so the renderer can reframe the ring for portrait. */
+.sky {
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(100%, calc(100cqh * 16 / 9), 150%);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 12%;
+  background: linear-gradient(transparent, #05060b);
+  pointer-events: none;
+}
+
+.intro {
+  position: absolute;
+  top: 49%;
+  transform: translateY(-50%);
+  width: 100%;
+  padding-inline: 5%;
+  text-align: center;
+}
+
+.brand {
+  position: relative;
+  width: min(55cqh, 73cqw, 940px);
+  aspect-ratio: 1320 / 465.882;
+  margin: auto;
+}
+
+.brand img {
+  width: 100%;
+  height: 100%;
+}
+
+.brand canvas {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.quote {
+  max-width: 23em;
+  margin: clamp(18px, 3.4cqh, 58px) auto 0;
+  font-size: clamp(17px, min(5.1cqw, 3.8cqh), 54px);
+  font-weight: 350;
+  line-height: 1.28;
+  text-wrap: balance;
+  text-shadow: 0 1px 8px #010104;
+}
+
+.projects {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: clamp(44px, 5.8cqh, 52px);
+  padding-inline: 24px;
+  border-radius: 999px;
+  margin-top: clamp(20px, 3.6cqh, 48px);
+  background: #f4f4f6;
+  color: #0b0c11;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.projects:hover { background: #ffe5d1; }
+
+.motion {
+  position: absolute;
+  z-index: 1;
+  bottom: clamp(12px, 3cqh, 36px);
+  right: var(--section-px);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #06060b99;
+  border: 1px solid #ffffff7a;
+  cursor: pointer;
+}
+
+.motion:hover { color: #ffdfbf; border-color: currentColor; }
+.motion svg { margin: auto; }
+.motion[data-paused="true"] path:first-child,
+.motion:not([data-paused="true"]) path:last-child { display: none; }
+
+.cover :focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 5px;
+}
+
+@media (width < 48rem) {
+  .cover {
+    aspect-ratio: 2 / 3;
+    min-height: 360px;
+    max-height: clamp(360px, 100svh, var(--reference-height));
+  }
+
+  /* Reframe the ring on narrow screens. */
+  .sky { width: 100%; }
+}
+
+@container (height < 480px) {
+  .brand { width: min(42cqh, 62cqw); }
+  .quote { margin-top: 12px; font-size: clamp(16px, 4.2cqh, 20px); }
+  .projects { margin-top: 16px; }
+  .motion { bottom: 8px; }
+}
+
+.quote:lang(zh) {
+  max-width: 21em;
+  word-break: keep-all;
+  text-wrap: wrap;
+  font-size: clamp(16px, min(4.45cqw, 3.3cqh), 48px);
+  line-height: 1.48;
+}
+
+@container (width < 540px) {
+  .quote:lang(zh) { max-width: 14em; font-size: clamp(16px, 4.8cqw, 21px); }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useChinese } from "@/lib/preferences";
 import { useCallback, useEffect, useState } from "react";
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
 };
 
 export function HeroQuote({ text, className = "" }: Props) {
+  const zh = useChinese();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -30,17 +32,17 @@ export function HeroQuote({ text, className = "" }: Props) {
       <p
         className={`${className} cursor-default select-text`}
         onDoubleClick={copy}
-        title="Double click to copy"
+        title={zh ? "双击复制" : "Double click to copy"}
       >
         {text}
       </p>
       <div
-        className={`pointer-events-none absolute left-1/2 top-full mt-3 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-[6px] transition-opacity duration-200 motion-reduce:transition-none ${
+        className={`pointer-events-none absolute left-1/2 bottom-full mb-1 -translate-x-1/2 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white shadow-sm backdrop-blur-[6px] transition-opacity duration-200 motion-reduce:transition-none ${
           copied ? "opacity-100" : "opacity-0"
         }`}
         aria-live="polite"
       >
-        Copied
+        {copied ? (zh ? "已复制" : "Copied") : null}
       </div>
     </div>
   );

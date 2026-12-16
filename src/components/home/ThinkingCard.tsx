@@ -1,5 +1,6 @@
 "use client";
 
+import { useChinese } from "@/lib/preferences";
 import { useState, useCallback, useRef, useEffect } from "react";
 import { CARD_BUTTON_DARK } from "@/lib/cardButtonStyles";
 
@@ -15,6 +16,7 @@ export function ThinkingCard({
   gradientFrom: string;
   blurb: string;
 }) {
+  const zh = useChinese();
   const [loadedCount, setLoadedCount] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const allLoaded = loadedCount >= imageSrcs.length;
@@ -55,7 +57,7 @@ export function ThinkingCard({
   }, [imageSrcs.length]);
 
   return (
-    <article className="group relative flex aspect-[300/400] flex-col justify-end overflow-hidden rounded-none bg-zinc-800 px-5 pb-6 pt-[224px] outline-none transition-transform transition-shadow duration-200 ease-out hover:-translate-y-1 hover:shadow-lg focus-within:shadow-lg focus-within:ring-2 focus-within:ring-black/20 focus-within:ring-offset-2">
+    <article className="group relative flex aspect-[300/400] flex-col justify-end overflow-hidden rounded-none bg-zinc-800 px-5 pb-6 pt-[224px] outline-none transition-transform transition-shadow duration-200 ease-out hover:-translate-y-1 hover:shadow-lg focus-within:shadow-lg focus-within:ring-2 focus-within:ring-foreground/20 focus-within:ring-offset-2">
       <div ref={containerRef} className="pointer-events-none absolute inset-0 bg-[var(--surface-muted)]" aria-hidden>
         {imageSrcs.map((src, i) => (
           <img
@@ -84,7 +86,7 @@ export function ThinkingCard({
         <h3 className="text-2xl font-bold leading-[1.25] text-white sm:text-3xl">{title}</h3>
         <p className="line-clamp-3 text-sm leading-relaxed text-white/80 md:text-base">{blurb}</p>
         <span className={CARD_BUTTON_DARK} aria-hidden="true">
-          Discover more
+          {zh ? "阅读全文" : "Discover more"}
         </span>
       </div>
     </article>

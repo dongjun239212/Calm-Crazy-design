@@ -3,18 +3,37 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --nav-accent: #9c441c;
+  --subtle: #665e59;
+  --rule: #17161920;
   --surface-muted: #f5f5f5;
-  /* 区块水平留白：小屏紧凑、md+ 与侧栏节奏一致 */
+  --nav-height: 64px;
   --section-px: 1.25rem;
-  --section-px-md: 2.5rem;
+  --section-px-md: clamp(40px, 4vw, 88px);
   --section-title-pt: 3.75rem;
   --section-block-pb: 2.5rem;
 }
 
 @media (min-width: 768px) {
   :root {
+    --nav-height: clamp(76px, 6vw, 96px);
     --section-px: var(--section-px-md);
   }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #101116;
+  --foreground: #f5f3ef;
+  --surface-muted: #1c1e26;
+  --nav-accent: #ffca99;
+  --subtle: #c4c4cf;
+  --rule: #f5f3ef30;
+  --color-red-600: #ffbb99;
+}
+
+html:lang(zh) body {
+  font-family: var(--font-tiktok-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 @theme inline {
@@ -55,9 +74,8 @@ body {
   color: color-mix(in oklab, var(--foreground) 68%, transparent);
 }
 
-/* 侧栏导航：悬停时图标强制红色，覆盖内联 color */
-a.group:hover .sidebar-nav-icon {
-  color: #dc2626 !important;
+#projects, #thinking, #about {
+  scroll-margin-top: var(--nav-height);
 }
 
 /* Next.js 开发时注入的 portal 固定到视口，避免脱离文档流后出现在错误位置影响滚动 */
@@ -66,56 +84,6 @@ nextjs-portal {
   top: 0 !important;
   left: 0 !important;
   z-index: 99999;
-}
-
-/* Hero 文案：允许自然换行，根据容器宽度自适应 */
-.hero-quote {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  /* slogan：控制行数，避免小屏版式失衡 */
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
-  text-wrap: balance;
-}
-
-@media (max-width: 767px) {
-  .hero-quote {
-    /* 小屏允许最多 5 行，避免文案被过度截断 */
-    -webkit-line-clamp: 5;
-  }
-}
-
-/* Hero 区入场动画（背景轻微缩放，文字淡入） */
-@keyframes hero-bg-zoom-in {
-  from {
-    transform: scale(1.06);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-@keyframes hero-content-fade-up {
-  from {
-    transform: translateY(12px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.hero-bg-animated {
-  animation: hero-bg-zoom-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-content-animated {
-  animation: hero-content-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* 详情页吸顶标题栏入场动画 */
@@ -134,63 +102,6 @@ nextjs-portal {
   animation: sticky-bar-drop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Mobile menu: overlay fade + panel slide + item stagger */
-@keyframes mobile-overlay-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes mobile-panel-slide-in {
-  from {
-    transform: translateY(-10px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes mobile-nav-item-in {
-  from {
-    transform: translateY(8px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.mobile-overlay-animated {
-  animation: mobile-overlay-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.mobile-panel-animated {
-  animation: mobile-panel-slide-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.mobile-nav-item-animated {
-  opacity: 0;
-  animation: mobile-nav-item-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* 动画可访问性：用户偏好减少动效时禁用大部分自定义动画 */
 @media (prefers-reduced-motion: reduce) {
-  .hero-bg-animated,
-  .hero-content-animated,
-  .sticky-bar-animated,
-  .mobile-overlay-animated,
-  .mobile-panel-animated,
-  .mobile-nav-item-animated {
-    animation: none !important;
-  }
-
-  .mobile-nav-item-animated {
-    opacity: 1 !important;
-  }
+  .sticky-bar-animated { animation: none; }
 }

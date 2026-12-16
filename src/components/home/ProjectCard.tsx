@@ -1,5 +1,6 @@
 "use client";
 
+import { useChinese } from "@/lib/preferences";
 import { useState, useCallback, useRef, useEffect } from "react";
 import { CARD_BUTTON_LIGHT } from "@/lib/cardButtonStyles";
 
@@ -13,6 +14,7 @@ export function ProjectCard({
   title: string;
   description: string;
 }) {
+  const zh = useChinese();
   const [loaded, setLoaded] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -49,7 +51,7 @@ export function ProjectCard({
   }, []);
 
   return (
-    <article className="group relative flex flex-1 flex-col rounded-none outline-none transition-transform duration-200 ease-out hover:-translate-y-1 focus-within:ring-2 focus-within:ring-black/20 focus-within:ring-offset-2">
+    <article className="group relative flex flex-1 flex-col rounded-none outline-none transition-transform duration-200 ease-out hover:-translate-y-1 focus-within:ring-2 focus-within:ring-foreground/20 focus-within:ring-offset-2">
       <div className="absolute inset-0 z-10 bg-black/[0.03] opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none rounded-none" aria-hidden />
       <div
         ref={containerRef}
@@ -70,13 +72,13 @@ export function ProjectCard({
           aria-hidden
         />
       </div>
-      <div className="flex flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-5">
         <h3 className="text-2xl font-bold leading-[1.25]">{title}</h3>
-        <p className="line-clamp-4 text-base leading-[1.3] text-black/65">
+        <p className="line-clamp-4 text-base leading-[1.3] text-foreground/65 [&:lang(zh)]:leading-relaxed">
           {description}
         </p>
-        <span className={CARD_BUTTON_LIGHT} aria-hidden="true">
-          Discover more
+        <span className={CARD_BUTTON_LIGHT + " mt-auto"} aria-hidden="true">
+          {zh ? "了解更多" : "Discover more"}
         </span>
       </div>
     </article>

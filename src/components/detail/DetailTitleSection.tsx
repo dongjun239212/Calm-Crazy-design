@@ -1,11 +1,14 @@
 "use client";
 
+import { useChinese } from "@/lib/preferences";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CARD_BUTTON_LIGHT } from "@/lib/cardButtonStyles";
 import { TEXT_SECTION_TITLE } from "@/lib/typography";
 import { Icon } from "@/components/layout";
+import { getTopicZh } from "@/lib/thinkingZh";
+import { projectTitleZh } from "@/lib/projectTitles";
 import { THINKING_TOPICS } from "@/lib/thinkingTopics";
 
 const DEFAULT_TITLE = "Shop framework revamp";
@@ -19,6 +22,7 @@ export function DetailTitleSection({
   /** Optionally constrain inner content for reading pages (e.g. max-w-[96ch]). */
   innerMaxWidthClass?: string;
 }) {
+  const zh = useChinese();
   const params = useSearchParams();
 
   const { title, readingTimeHint } = useMemo(() => {
@@ -28,14 +32,17 @@ export function DetailTitleSection({
 
     if (from === "thinking" && thinking) {
       const topic = THINKING_TOPICS.find((t) => t.slug === thinking);
+      if (zh && topic) {
+        return { title: getTopicZh(topic.slug).title, readingTimeHint: "中文精读版 · 切换至 EN 阅读英文原文" };
+      }
       return {
         title: topic?.title ?? titleParam,
         readingTimeHint: topic?.article.readingTimeHint ?? null,
       };
     }
 
-    return { title: titleParam, readingTimeHint: null };
-  }, [params]);
+    return { title: zh ? projectTitleZh(titleParam) : titleParam, readingTimeHint: null };
+  }, [params, zh]);
   const sectionRef = useRef<HTMLElement>(null);
   const [showStickyBar, setShowStickyBar] = useState(false);
   const stickyInnerClass = innerMaxWidthClass ?? "max-w-[96ch]";
@@ -78,27 +85,20 @@ export function DetailTitleSection({
     <>
       {/* 吸顶栏：仅当主标题 section 完全滚出视口时显示 */}
       {showStickyBar && (
-        <div
-          className="fixed right-0 z-10 bg-white/95 shadow-[0_2px_8px_rgba(0,0,0,0.03)] backdrop-blur-[4px] sticky-bar-animated left-0 top-14 md:left-[180px] md:top-0"
-          role="banner"
-        >
-          <div
-            className={`mx-auto flex w-full ${maxWidthClass} flex-col items-start gap-2 px-5 py-2.5 md:gap-4 md:px-[60px] md:py-[24px]`}
-            style={{ width: "100%" }}
-          >
-            <div className={`mx-auto w-full ${stickyInnerClass}`}>
+        <div className="fixed inset-x-0 top-[var(--nav-height)] z-10 border-b border-foreground/10 bg-background px-[var(--section-px)] sticky-bar-animated">
+          <div className={`mx-auto w-full ${maxWidthClass}`}>
+            <div className={`mx-auto flex h-14 items-center gap-4 ${stickyInnerClass}`}>
               <Link
                 href="/"
-                className="inline-flex max-w-full items-center text-xs font-medium text-neutral-500 no-underline transition-colors hover:text-red-600 sm:text-sm"
-                aria-label="Back to homepage"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium hover:text-red-600"
+                aria-label={zh ? "返回首页" : "Back to homepage"}
               >
-                <span className="truncate sm:hidden">Back</span>
-                <span className="truncate max-sm:hidden">Back to homepage</span>
+                <Icon name="arrow_back" size={18} aria-hidden />
+                {zh ? "返回" : "Back"}
               </Link>
-              <h1 className="min-w-0 w-full text-lg font-bold leading-snug text-black md:text-2xl">
+              <p className="truncate border-l border-foreground/15 pl-4 text-base font-semibold md:text-lg">
                 {title}
-              </h1>
-              {/** 吸顶条里不展示阅读时长提示，避免信息噪音 */}
+              </p>
             </div>
           </div>
         </div>
@@ -107,24 +107,24 @@ export function DetailTitleSection({
       {/* 主标题 section：无滚动时展示；随页面滚动可完全离开视口 */}
       <section
         ref={sectionRef}
-        className="flex flex-col bg-white px-5 pt-[60px] pb-[40px] md:px-[60px]"
+        className="flex flex-col bg-background px-5 pt-[60px] pb-[40px] md:px-[60px]"
       >
         <div className={`mx-auto w-full ${maxWidthClass}`}>
           <div className={innerMaxWidthClass ? `mx-auto w-full ${innerMaxWidthClass}` : "w-full"}>
             <Link
               href="/"
-              className={`${CARD_BUTTON_LIGHT} mb-5 inline-flex items-center gap-1.5 no-underline text-black px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm`}
-              aria-label="Back to homepage"
+              className={`${CARD_BUTTON_LIGHT} mb-5 inline-flex items-center gap-1.5 no-underline text-foreground px-3 py-1.5 text-xs sm:px-4 sm:py-2 sm:text-sm`}
+              aria-label={zh ? "返回首页" : "Back to homepage"}
             >
-              <Icon name="arrow_back" size={18} className="shrink-0 text-black" aria-hidden />
-              <span className="sm:hidden">Back</span>
-              <span className="max-sm:hidden">Back to homepage</span>
+              <Icon name="arrow_back" size={18} className="shrink-0 text-foreground" aria-hidden />
+              <span className="sm:hidden">{zh ? "返回" : "Back"}</span>
+              <span className="max-sm:hidden">{zh ? "返回首页" : "Back to homepage"}</span>
             </Link>
             <h1 className={`min-w-0 ${TEXT_SECTION_TITLE}`}>
               {title}
             </h1>
             {readingTimeHint && (
-              <p className="mt-2 text-sm leading-relaxed text-black/60">
+              <p className="mt-2 text-sm leading-relaxed text-foreground/60">
                 {readingTimeHint}
               </p>
             )}

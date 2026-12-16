@@ -58,7 +58,7 @@ function ThinkingDetailHeroInner({ imageSrcs }: { imageSrcs: string[] }) {
             {imageSrcs.map((src, i) => (
               <img
                 key={i}
-                alt={i === 0 ? "Thinking hero" : ""}
+                alt=""
                 src={src}
                 className={`absolute inset-0 z-0 size-full object-cover object-center transition-[opacity,transform] duration-300 ease-out will-change-transform motion-reduce:transition-none ${allLoaded ? "opacity-100" : "opacity-0"}`}
                 loading={i === 0 ? "eager" : "lazy"}
