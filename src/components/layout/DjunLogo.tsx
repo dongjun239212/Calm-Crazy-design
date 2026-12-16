@@ -8,6 +8,7 @@ export function DjunLogo() {
   return (
     <Link
       href="/#top"
+      scroll={false}
       onClick={followHomeAnchor}
       aria-label={zh ? "DJUN 首页" : "DJUN home"}
       className="flex min-h-11 w-fit items-center transition-opacity hover:opacity-75"

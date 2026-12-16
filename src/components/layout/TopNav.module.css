@@ -13,7 +13,7 @@
   box-shadow: 0 1px 0 var(--rule);
 }
 
-.bar[data-home="true"]:not([data-on-surface]) {
+.bar[data-over-hero] {
   --accent: #ffdbb6;
   color: #fffaf5;
   background: linear-gradient(#040409ed, #040409a8 55%, transparent);
@@ -25,7 +25,7 @@
   height: auto;
 }
 :global(html[data-theme="dark"]) .bar img,
-.bar[data-home="true"]:not([data-on-surface]) img { filter: invert(1); }
+.bar[data-over-hero] img { filter: invert(1); }
 
 .links {
   display: flex;
@@ -189,7 +189,7 @@ html:has(.drawer[open]) { overflow: hidden; }
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--outline), transparent);
 }
-.bar[data-home="true"]:not([data-on-surface]) .track,
+.bar[data-over-hero] .track,
 :global(html[data-theme="dark"]) .track {
   --outline: 17%;
   --selection: 16%;

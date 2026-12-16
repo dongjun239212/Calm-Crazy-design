@@ -50,8 +50,8 @@ body {
 }
 
 /* Match the hero during elastic overscroll. The page shell keeps its theme. */
-html:has(header[data-home="true"]:not([data-on-surface])),
-body:has(header[data-home="true"]:not([data-on-surface])) {
+html:has(header[data-over-hero]),
+body:has(header[data-over-hero]) {
   background-color: #000;
 }
 

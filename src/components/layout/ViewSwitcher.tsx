@@ -24,25 +24,15 @@ export function ViewSwitcher() {
     if (isDetail) {
       window.scrollTo(0, 0);
     } else {
-      const hash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
-      if (hash) {
-        clearHomeScrollY();
+      // TopNav has already positioned explicit anchors before paint.
+      const saved = window.location.hash ? null : getHomeScrollY();
+      clearHomeScrollY();
+      if (saved != null && saved > 0) {
         requestAnimationFrame(() => {
-          const el = document.getElementById(hash);
-          if (el) {
-            el.scrollIntoView({ behavior: "instant", block: "start" });
-          }
-        });
-      } else {
-        const saved = getHomeScrollY();
-        clearHomeScrollY();
-        if (saved != null && saved > 0) {
           requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              window.scrollTo(0, saved);
-            });
+            window.scrollTo(0, saved);
           });
-        }
+        });
       }
     }
   }, [isDetail]);

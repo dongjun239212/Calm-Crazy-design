@@ -2,7 +2,7 @@
 
 import { useChinese } from "@/lib/preferences";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { followHomeAnchor, NAV_LINKS } from "@/lib/navLinks";
 import { Icon } from "./Icons";
 import { DjunLogo } from "./DjunLogo";
@@ -18,9 +18,17 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const bar = header.current;
     if (!bar || isDetail) return;
+    // On a detail → home navigation, land at the anchor before measuring the
+    // bar. Both the background and active link must be ready for first paint.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: "instant", block: "start" });
+    }
+
     const sections = NAV_LINKS.map(({ id }) => document.getElementById(id));
     let offsets: number[] = [];
     let height = 0;
@@ -34,7 +42,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
       // Switch the entire bar when its bottom reaches the end of the hero.
       const remaining = heroBottom - y - height;
       const onSurface = remaining <= 0.5; // Allow for subpixel anchor rounding.
-      bar.toggleAttribute("data-on-surface", onSurface);
+      bar.toggleAttribute("data-over-hero", !onSurface);
       hero?.toggleAttribute("data-ending", remaining <= 60);
 
       const line = y + height + Math.min(window.innerHeight * 0.22, 180);
@@ -69,7 +77,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", measure);
       hero?.removeAttribute("data-ending");
-      bar.removeAttribute("data-on-surface");
+      bar.removeAttribute("data-over-hero");
     };
   }, [isDetail]);
 
@@ -91,6 +99,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
     <Link
       key={id}
       href={`/#${id}`}
+      scroll={false}
       aria-current={current === id ? "location" : undefined}
       className={styles.link}
       onClick={followHomeAnchor}
@@ -106,7 +115,7 @@ export function TopNav({ isDetail, detailFromSection }: Props) {
 
   return (
     <>
-      <header ref={header} className={styles.bar} data-home={!isDetail}>
+      <header ref={header} className={styles.bar}>
         <DjunLogo />
         <nav aria-label={zh ? "主导航" : "Main"} className={styles.links}>{links}</nav>
         <Preferences />
