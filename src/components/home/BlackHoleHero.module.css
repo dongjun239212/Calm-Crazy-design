@@ -142,6 +142,9 @@
 }
 
 .quote:lang(zh) {
+  /* Optically center the line by accounting for trailing CJK punctuation space. */
+  position: relative;
+  inset-inline-start: 0.28em;
   max-width: 21em;
   word-break: keep-all;
   text-wrap: wrap;
