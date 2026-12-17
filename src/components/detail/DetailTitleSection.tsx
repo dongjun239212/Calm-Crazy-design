@@ -8,10 +8,8 @@ import { CARD_BUTTON_LIGHT } from "@/lib/cardButtonStyles";
 import { TEXT_SECTION_TITLE } from "@/lib/typography";
 import { Icon } from "@/components/layout";
 import { getTopicZh } from "@/lib/thinkingZh";
-import { projectTitleZh } from "@/lib/projectTitles";
+import { FEED_CARD_TITLE, projectTitleZh } from "@/lib/projectTitles";
 import { THINKING_TOPICS } from "@/lib/thinkingTopics";
-
-const DEFAULT_TITLE = "Shop framework revamp";
 
 /** 详情页主标题区：无滚动时显示「Back to homepage」按钮 + 主标题；主标题 section 完全滚出视口后显示吸顶栏（返回 icon + 32px 标题）。用 Link 做客户端导航，不整页跳转，避免 404。 */
 export function DetailTitleSection({
@@ -28,7 +26,7 @@ export function DetailTitleSection({
   const { title, readingTimeHint } = useMemo(() => {
     const thinking = params.get("thinking");
     const from = params.get("from");
-    const titleParam = params.get("title") ?? DEFAULT_TITLE;
+    const titleParam = params.get("title") ?? FEED_CARD_TITLE;
 
     if (from === "thinking" && thinking) {
       const topic = THINKING_TOPICS.find((t) => t.slug === thinking);

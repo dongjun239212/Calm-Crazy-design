@@ -1,5 +1,5 @@
 import { useChinese } from "@/lib/preferences";
-import keyProject1 from "@/assets/key-project-1.png";
+import feedCards from "@/assets/feed-cards.webp";
 import keyProject2 from "@/assets/key-project-2.png";
 import keyProject3 from "@/assets/key-project-3.png";
 import keyProject4 from "@/assets/key-project-4.png";
@@ -8,7 +8,7 @@ import { BlackHoleHero } from "@/components/home/BlackHoleHero";
 import { PortfolioShell } from "@/components/layout";
 import { BODY_PRIMARY, TEXT_SECTION_TITLE, TEXT_STAT_LABEL, TEXT_STAT_NUMBER } from "@/lib/typography";
 import { getTopicZh } from "@/lib/thinkingZh";
-import { projectTitleZh } from "@/lib/projectTitles";
+import { FEED_CARD_TITLE, projectTitleZh } from "@/lib/projectTitles";
 import { THINKING_TOPICS } from "@/lib/thinkingTopics";
 
 const THINKING_CARDS = THINKING_TOPICS.map((t) => ({
@@ -21,12 +21,12 @@ const THINKING_CARDS = THINKING_TOPICS.map((t) => ({
 
 const PROJECT_CARDS = [
   {
-    href: "/detail?title=Shop%20framework%20revamp&from=projects",
-    imageSrc: (keyProject1 as { src: string }).src,
-    title: "Shop framework revamp",
+    href: `/detail?title=${encodeURIComponent(FEED_CARD_TITLE)}&from=projects`,
+    imageSrc: feedCards.src,
+    title: FEED_CARD_TITLE,
     description:
-      "As a domain for capturing public traffic, retaining user assets, and driving private domain conversion, the store is evolving from platform-driven operations to a co-managed model with merchants. However, the current store framework no longer meets the demands of rapid business growth. Therefore, a more efficient, flexible, and trustworthy framework is essential to support the next phase of development.",
-    descriptionZh: "店铺既是平台为商家引流的入口，也是商家留住顾客、促进复购的阵地。随着经营方式从平台主导转向双方共建，我们重新设计了店铺框架，让顾客更容易找到商品，也让商家能灵活展示品牌。",
+      "People open TikTok to watch videos. What makes a product worth pausing for? I looked at how imagery, recommendations and offers compete for attention in the For You feed.",
+    descriptionZh: "用户打开 TikTok 是为了看视频。什么样的商品值得让人停下来？我从商品图、推荐理由和优惠信息入手，分析一张商品卡如何融入推荐流。",
   },
   {
     href: "/detail?title=Shop%20decoration%20solutions&from=projects",
