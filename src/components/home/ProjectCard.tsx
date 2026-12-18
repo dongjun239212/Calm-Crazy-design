@@ -7,10 +7,12 @@ import { CARD_BUTTON_LIGHT } from "@/lib/cardButtonStyles";
 /** Project 卡片：未加载时显示 #f5f5f5 灰色占位，加载完成后淡入，避免返回时闪现 */
 export function ProjectCard({
   imageSrc,
+  coverClassName = "",
   title,
   description,
 }: {
   imageSrc: string;
+  coverClassName?: string;
   title: string;
   description: string;
 }) {
@@ -55,7 +57,7 @@ export function ProjectCard({
       <div className="absolute inset-0 z-10 bg-black/[0.03] opacity-0 transition-opacity duration-200 group-hover:opacity-100 pointer-events-none rounded-none" aria-hidden />
       <div
         ref={containerRef}
-        className="relative aspect-[540/300] w-full shrink-0 overflow-hidden bg-[var(--surface-muted)]"
+        className={`relative aspect-[540/300] w-full shrink-0 overflow-hidden bg-[var(--surface-muted)] ${coverClassName}`}
       >
         <img
           alt={title}
@@ -74,7 +76,7 @@ export function ProjectCard({
       </div>
       <div className="flex flex-1 flex-col gap-4 p-5">
         <h3 className="text-2xl font-bold leading-[1.25]">{title}</h3>
-        <p className="line-clamp-4 text-base leading-[1.3] text-foreground/65 [&:lang(zh)]:leading-relaxed">
+        <p className={`text-base text-foreground/65 ${zh ? "leading-relaxed" : "line-clamp-4 leading-[1.3]"}`}>
           {description}
         </p>
         <span className={CARD_BUTTON_LIGHT + " mt-auto"} aria-hidden="true">

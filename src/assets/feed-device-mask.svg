@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 2922" fill="white">
+  <!-- Follow the continuous corners of the metal frame in both source mockups. -->
+  <path d="M325.5 15.6
+    C224 15.6 155.9 35.1 103 88 S30.6 209 30.6 310.5
+    V2611.5
+    C30.6 2713 50.1 2781.1 103 2834 S224 2906.4 325.5 2906.4
+    H1114.5
+    C1216 2906.4 1284.1 2886.9 1337 2834 S1409.4 2713 1409.4 2611.5
+    V310.5
+    C1409.4 209 1389.9 140.9 1337 88 S1216 15.6 1114.5 15.6 Z"/>
+  <rect x="21" y="609" width="18" height="132" rx="9"/>
+  <rect x="21" y="840" width="18" height="216" rx="9"/>
+  <rect x="21" y="1113" width="18" height="219" rx="9"/>
+  <rect x="1401" y="915" width="18" height="342" rx="9"/>
+</svg>

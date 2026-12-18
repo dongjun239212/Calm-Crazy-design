@@ -1,0 +1,12 @@
+.feedCover {
+  background-color: #000;
+}
+
+/* Preserve the title and both phones on the 3840 × 2160 cover.
+   Each 960px phone mask is positioned within the remaining 2880px. */
+.feedCover img {
+  mask:
+    linear-gradient(black, black) left / 33% 100% no-repeat,
+    url("../../assets/feed-device-mask.svg") 52.77778% center / 25% auto no-repeat,
+    url("../../assets/feed-device-mask.svg") 91.66667% center / 25% auto no-repeat;
+}

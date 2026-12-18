@@ -8,8 +8,9 @@ import { BlackHoleHero } from "@/components/home/BlackHoleHero";
 import { PortfolioShell } from "@/components/layout";
 import { BODY_PRIMARY, TEXT_SECTION_TITLE, TEXT_STAT_LABEL, TEXT_STAT_NUMBER } from "@/lib/typography";
 import { getTopicZh } from "@/lib/thinkingZh";
-import { FEED_CARD_TITLE, projectTitleZh } from "@/lib/projectTitles";
+import { FEED_CARD_GOAL_ZH, FEED_CARD_TITLE, projectTitleZh } from "@/lib/projectTitles";
 import { THINKING_TOPICS } from "@/lib/thinkingTopics";
+import styles from "./HomePage.module.css";
 
 const THINKING_CARDS = THINKING_TOPICS.map((t) => ({
   slug: t.slug,
@@ -25,8 +26,8 @@ const PROJECT_CARDS = [
     imageSrc: feedCards.src,
     title: FEED_CARD_TITLE,
     description:
-      "People open TikTok to watch videos. What makes a product worth pausing for? I looked at how imagery, recommendations and offers compete for attention in the For You feed.",
-    descriptionZh: "用户打开 TikTok 是为了看视频。什么样的商品值得让人停下来？我从商品图、推荐理由和优惠信息入手，分析一张商品卡如何融入推荐流。",
+      "Help people move from product discovery to purchase without disrupting the For You feed. Improve how cards showcase products, explain why they’re worth buying and help shoppers explore more options.",
+    descriptionZh: FEED_CARD_GOAL_ZH,
   },
   {
     href: "/detail?title=Shop%20decoration%20solutions&from=projects",
@@ -137,6 +138,7 @@ export function HomeMain() {
                 >
                   <ProjectCard
                     imageSrc={project.imageSrc}
+                    coverClassName={project.title === FEED_CARD_TITLE ? styles.feedCover : undefined}
                     title={zh ? projectTitleZh(project.title) : project.title}
                     description={zh ? project.descriptionZh : project.description}
                   />

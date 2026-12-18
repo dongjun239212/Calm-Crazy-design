@@ -5,6 +5,7 @@ import { NextJsPortalFix } from "@/components/layout";
 import "./globals.css";
 
 const tiktokSans = TikTok_Sans({
+  axes: ["opsz"],
   subsets: ["latin"],
   variable: "--font-tiktok-sans",
   display: "swap",

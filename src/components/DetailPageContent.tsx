@@ -3,7 +3,7 @@
  */
 
 import { useSearchParams } from "next/navigation";
-import { FEED_CARD_TITLE } from "@/lib/projectTitles";
+import { FEED_CARD_TITLE, LEGACY_FEED_CARD_TITLE } from "@/lib/projectTitles";
 import { FeedCardStudy } from "./detail/FeedCardStudy";
 import { useChinese } from "@/lib/preferences";
 import { type ReactNode, Suspense } from "react";
@@ -147,12 +147,13 @@ export function DetailMain({ detailFromSection = null }: DetailPageContentProps)
   const zh = useChinese();
   const isThinkingDetail = detailFromSection === "thinking";
   const title = useSearchParams().get("title") ?? FEED_CARD_TITLE;
-  const isFeedCard = !isThinkingDetail && title === FEED_CARD_TITLE;
+  const isFeedCard = !isThinkingDetail && (title === FEED_CARD_TITLE || title === LEGACY_FEED_CARD_TITLE);
+  if (isFeedCard) return <FeedCardStudy />;
   return (
       <main className="min-w-0 flex-1 flex flex-col w-full">
         {isThinkingDetail ? (
           <ThinkingDetailHero />
-        ) : isFeedCard ? null : (
+        ) : (
           <section
             className="relative w-full shrink-0 overflow-hidden bg-[var(--surface-muted)] aspect-[6/1] max-md:aspect-[4/3]"
             aria-hidden
@@ -184,8 +185,6 @@ export function DetailMain({ detailFromSection = null }: DetailPageContentProps)
           </Suspense>
           {isThinkingDetail ? (
             <ThinkingDetailContent />
-          ) : isFeedCard ? (
-            <FeedCardStudy />
           ) : (
             <>
               <DetailSection title={zh ? "项目背景" : "Background"} contentClassName="gap-3">

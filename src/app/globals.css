@@ -44,6 +44,8 @@ html:lang(zh) body {
 }
 
 body {
+  /* Preserve the default TikTok Sans proportions outside the FYP study. */
+  font-optical-sizing: none;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-tiktok-sans), Arial, Helvetica, sans-serif;
